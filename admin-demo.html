@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Prototype (Non-Public Demo) — Chai &amp; Chill</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Non-Public Design Prototype</span>
+        <h1>Staff Dashboard Layout <span class="badge badge-demo">Demo Only</span></h1>
+        <p>This static UI preview displays browser-local demo orders and booking requests created during testing. No private credentials or production data are stored in front-end code.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-3" style="margin-bottom:2rem;">
+          <article class="card"><div class="card-body">
+            <span class="eyebrow">Catalogue</span>
+            <h2 id="adm-menu-count" style="margin-bottom:0.25rem;">0</h2>
+            <p style="margin-bottom:0;">Menu items configured in <code>js/data.js</code></p>
+          </div></article>
+          <article class="card"><div class="card-body">
+            <span class="eyebrow">Session Demo</span>
+            <h2 id="adm-order-count" style="margin-bottom:0.25rem;">0</h2>
+            <p style="margin-bottom:0;">Browser-side demo orders previewed</p>
+          </div></article>
+          <article class="card"><div class="card-body">
+            <span class="eyebrow">Session Demo</span>
+            <h2 id="adm-booking-count" style="margin-bottom:0.25rem;">0</h2>
+            <p style="margin-bottom:0;">Browser-side table booking demos</p>
+          </div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-card">
+            <h3>Recent Demo Orders (Browser Storage)</h3>
+            <div id="adm-orders-list"></div>
+          </div>
+          <div class="form-card">
+            <h3>Recent Demo Table Bookings (Browser Storage)</h3>
+            <div id="adm-bookings-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var app = window.ChaiChillApp;
+      var esc = app.escapeHtml;
+      var orders = app.loadDemoOrders();
+      var bookings = app.loadDemoBookings();
+      var menuCount = (window.CHAI_CHILL_DATA && window.CHAI_CHILL_DATA.menu.length) || 0;
+
+      document.getElementById("adm-menu-count").textContent = String(menuCount);
+      document.getElementById("adm-order-count").textContent = String(orders.length);
+      document.getElementById("adm-booking-count").textContent = String(bookings.length);
+
+      var ordersEl = document.getElementById("adm-orders-list");
+      ordersEl.innerHTML = orders.length
+        ? orders.map(function (o) {
+            return '<div style="padding:0.75rem 0; border-bottom:1px solid var(--border-soft);">' +
+              '<strong>' + esc(o.id) + '</strong> • ' + esc(o.total) + ' <small>(' + esc(o.createdAt) + ')</small>' +
+              '<div style="font-size:0.85rem; color:var(--text-muted);">' +
+              o.items.map(function (i) { return esc(i.name) + ' ×' + i.qty; }).join(', ') +
+              '</div></div>';
+          }).join("")
+        : "<p>No demo orders submitted in this browser yet. Try adding items on Menu → Preview Demo Order.</p>";
+
+      var bookingsEl = document.getElementById("adm-bookings-list");
+      bookingsEl.innerHTML = bookings.length
+        ? bookings.map(function (b) {
+            return '<div style="padding:0.75rem 0; border-bottom:1px solid var(--border-soft);">' +
+              '<strong>' + esc(b.name) + '</strong> • ' + esc(b.date) + ' at ' + esc(b.time) +
+              '<div style="font-size:0.85rem; color:var(--text-muted);">' + esc(b.guests) + ' guest(s) • ' + esc(b.zone) + '</div></div>';
+          }).join("")
+        : "<p>No demo bookings submitted yet. Click Book a Table in the header to test.</p>";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study &amp; Work — Chai &amp; Chill | HSR Layout, Bengaluru</title>
+  <meta name="description" content="Study and remote-work facilities at Chai & Chill HSR Layout: fast Wi-Fi, power outlets at every table, quiet zone, and group tables.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Study &amp; Work Lounge</span>
+        <h1>Plug In, Sip Slow, Get Things Done</h1>
+        <p>Designed specifically for Quad School of Technology students, freelancers, and HSR Layout professionals looking for a reliable second desk.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-layout">
+        <div>
+          <span class="eyebrow">Workspace Design</span>
+          <h2>Thoughtful Zones for Every Mode</h2>
+          <p>Choose a quiet window seat for solo exam prep, or reserve a 4–6 person oak table for hackathons and client reviews.</p>
+          <ul class="check-list">
+            <li><strong>High-Speed Fiber Wi-Fi:</strong> Guest voucher refreshed daily with smooth upload speeds.</li>
+            <li><strong>Universal Power Points:</strong> Accessible AC + USB-C sockets along every bench and study bar.</li>
+            <li><strong>Quiet Focus Corner:</strong> Low-volume zone with brass task lighting for calls and deep work.</li>
+            <li><strong>Group Project Tables:</strong> Spacious seating for campus teams near Quad School of Technology.</li>
+          </ul>
+          <button type="button" class="btn btn-primary" data-open-booking>Reserve a Study Seat (Demo)</button>
+        </div>
+        <div class="rounded-media">
+          <img src="images/study-work-interior.jpg" alt="Oak study tables with brass lamps, power points, and sage chairs inside Chai & Chill">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Facilities Breakdown</span>
+          <h2>What You Can Expect Inside</h2>
+        </div>
+        <div class="grid-2" id="facilities-grid"></div>
+
+        <div class="callout callout-sage" style="margin-top:2rem;">
+          <strong>Fair-Use Seating Policy (Suggested):</strong> Enjoy unlimited study time on weekdays with any beverage or snack order. During weekend peak evenings (6:30 PM – 9:30 PM), we kindly encourage shared tables for solo guests so everyone gets a spot.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var grid = document.getElementById("facilities-grid");
+      if (!grid || !window.CHAI_CHILL_DATA) return;
+      var esc = window.ChaiChillApp.escapeHtml;
+      grid.innerHTML = window.CHAI_CHILL_DATA.facilities.map(function (f) {
+        return '<article class="card"><div class="card-body">' +
+          '<span class="badge badge-sage" style="align-self:flex-start; margin-bottom:0.75rem;">' + esc(f.badge) + '</span>' +
+          '<h3>' + esc(f.title) + '</h3>' +
+          '<p style="margin-bottom:0;">' + esc(f.description) + '</p>' +
+          '</div></article>';
+      }).join("");
+    });
+  </script>
+</body>
+</html>

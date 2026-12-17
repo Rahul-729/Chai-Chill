@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Menu — Chai &amp; Chill | HSR Layout, Bengaluru</title>
+  <meta name="description" content="Explore Chai & Chill's sample digital menu: masala chai, filter coffee, cold coffee, snacks, grilled sandwiches, and desserts in INR.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Digital Menu • Sample Catalogue</span>
+        <h1>Crafted Chai, Coffee &amp; Comfort Bites</h1>
+        <p>Filter by category or search your favourites. Add items to your demo cart to test quantity updates and student-discount previews.</p>
+        <div class="callout" style="margin-bottom:0;">
+          <strong>Pricing Note:</strong> Items and ₹ prices below are sample defaults stored in <code>js/data.js</code> and will be updated with finalized outlet pricing before launch.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-pills" id="menu-category-pills" role="group" aria-label="Menu categories"></div>
+          <input type="search" id="menu-search" class="search-input" placeholder="Search chai, coffee, snacks..." aria-label="Search menu items">
+        </div>
+
+        <div class="grid-3" id="menu-grid"></div>
+
+        <div id="menu-empty-state" class="callout" style="display:none; text-align:center;">
+          No menu items matched your filter. Try clearing your search or selecting <strong>All</strong>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

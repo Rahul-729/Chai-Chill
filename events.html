@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Events — Chai &amp; Chill | HSR Layout, Bengaluru</title>
+  <meta name="description" content="Board game nights, open mic evenings, and campus builders meetups at Chai & Chill in HSR Layout, Bengaluru.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Gatherings &amp; Nights</span>
+        <h1>Chai, Conversations &amp; Community Events</h1>
+        <p>From laid-back board game Thursdays to acoustic open mics and Quad campus builder mixers—discover what's happening in HSR Layout.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-3" id="events-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container split-layout">
+        <div>
+          <span class="eyebrow">Register Interest (Demo)</span>
+          <h2>Reserve a Spot or Pitch an Event</h2>
+          <p>Want to perform at our Acoustic Open Mic or host a college club meetup from Quad School of Technology? Submit a demo registration below.</p>
+          <div class="callout">
+            <strong>Demo Registration:</strong> Submissions are validated locally in your browser until connected to a live event backend.
+          </div>
+        </div>
+        <div class="form-card">
+          <form id="event-rsvp-form" novalidate>
+            <div class="form-group">
+              <label for="ev-name">Your Name</label>
+              <input id="ev-name" class="form-control" type="text" required placeholder="e.g. Meera Nair">
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="ev-email">Email Address</label>
+              <input id="ev-email" class="form-control" type="email" required placeholder="e.g. meera@example.com">
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="ev-select">Event</label>
+              <select id="ev-select" class="form-control" required></select>
+              <span class="form-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Demo RSVP</button>
+            <div id="ev-status" class="form-status" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var grid = document.getElementById("events-grid");
+      var select = document.getElementById("ev-select");
+      var form = document.getElementById("event-rsvp-form");
+      if (!grid || !window.CHAI_CHILL_DATA) return;
+
+      var esc = window.ChaiChillApp.escapeHtml;
+      var events = window.CHAI_CHILL_DATA.events;
+
+      grid.innerHTML = events.map(function (ev) {
+        return '<article class="card"><div class="card-body">' +
+          '<span class="badge badge-sage" style="align-self:flex-start; margin-bottom:0.75rem;">' + esc(ev.tag) + '</span>' +
+          '<h3>' + esc(ev.title) + '</h3>' +
+          '<p style="font-size:0.86rem; font-weight:600; color:var(--brand-caramel); margin-bottom:0.5rem;">' + esc(ev.date) + ' • ' + esc(ev.time) + '</p>' +
+          '<p style="margin-bottom:0;">' + esc(ev.description) + '</p>' +
+          '</div></article>';
+      }).join("");
+
+      if (select) {
+        select.innerHTML = '<option value="">Choose an event</option>' +
+          events.map(function (ev) {
+            return '<option value="' + esc(ev.title) + '">' + esc(ev.title) + ' (' + esc(ev.date) + ')</option>';
+          }).join("");
+      }
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var fields = Array.from(form.querySelectorAll("[required]"));
+          if (!fields.every(window.ChaiChillApp.validateField)) return;
+          var status = document.getElementById("ev-status");
+          var name = document.getElementById("ev-name").value.trim();
+          var chosen = select.value;
+          if (status) {
+            status.innerHTML = "<strong>Demo RSVP Recorded:</strong> Thanks, " + esc(name) + "! Your interest for <em>" + esc(chosen) + "</em> is saved as a local preview (not yet connected to live ticketing).";
+            status.classList.add("visible");
+          }
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
