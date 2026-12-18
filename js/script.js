@@ -159,7 +159,7 @@
             <h4>Visit Us</h4>
             <p style="font-size: 0.9rem; color: rgba(247,243,236,0.82); margin-bottom: 0.5rem;">
               ${escapeHtml(loc.addressLine1 || "HSR Layout")}<br>
-              ${escapeHtml(loc.addressLine2 || "Near Quad School of Technology, Bengaluru")}
+              ${escapeHtml(loc.addressLine2 || "Beside Quad School of Technology, Bengaluru")}
             </p>
             <p style="font-size: 0.88rem; color: rgba(247,243,236,0.75); margin-bottom: 0.35rem;">
               ${escapeHtml(loc.hours || "Daily: 8:00 AM – 11:00 PM")}
@@ -197,10 +197,18 @@
               <strong>Demo Order Flow:</strong> This builds a sample order summary in your browser. No payment or real kitchen ticket is submitted yet.
             </div>
             <div id="cart-items-list"></div>
-            <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-soft);">
+            <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-soft); display:grid; gap:0.5rem;">
               <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; cursor:pointer;">
-                <input type="checkbox" id="student-discount-toggle">
-                Apply sample 15% Student ID discount preview (STUDY15)
+                <input type="radio" name="promo-preview" value="none" checked>
+                No discount applied
+              </label>
+              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; cursor:pointer;">
+                <input type="radio" name="promo-preview" value="STUDY15" id="student-discount-toggle">
+                15% Student ID discount preview (STUDY15)
+              </label>
+              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; cursor:pointer;">
+                <input type="radio" name="promo-preview" value="FEST20" id="festival-discount-toggle">
+                20% Festival / Event Special preview (FEST20)
               </label>
             </div>
             <div id="cart-demo-confirmation" class="form-status" role="status"></div>
@@ -211,7 +219,7 @@
               <strong id="cart-subtotal">₹0</strong>
             </div>
             <div id="cart-discount-row" style="display:none; justify-content:space-between; margin-bottom:0.35rem; font-size:0.88rem; color: var(--brand-sage);">
-              <span>Student Preview (15%)</span>
+              <span id="cart-discount-label">Promo Preview</span>
               <span id="cart-discount-amount">-₹0</span>
             </div>
             <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-size:1.08rem;">
@@ -344,7 +352,6 @@
     const discountRow = document.getElementById("cart-discount-row");
     const discountAmtEl = document.getElementById("cart-discount-amount");
     const totalEl = document.getElementById("cart-total");
-    const discountToggle = document.getElementById("student-discount-toggle");
 
     if (!listEl || !subtotalEl || !totalEl) return;
 
@@ -370,13 +377,21 @@
     }
 
     const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-    const hasStudentDiscount = Boolean(discountToggle && discountToggle.checked && subtotal > 0);
-    const discount = hasStudentDiscount ? Math.round(subtotal * 0.15) : 0;
+    const selectedPromo = document.querySelector('input[name="promo-preview"]:checked');
+    const promoCode = selectedPromo ? selectedPromo.value : "none";
+    const rate = promoCode === "FEST20" ? 0.20 : promoCode === "STUDY15" ? 0.15 : 0;
+    const hasDiscount = subtotal > 0 && rate > 0;
+    const discount = hasDiscount ? Math.round(subtotal * rate) : 0;
     const finalTotal = Math.max(0, subtotal - discount);
 
     subtotalEl.textContent = formatRupees(subtotal);
+    const discountLabelEl = document.getElementById("cart-discount-label");
     if (discountRow && discountAmtEl) {
-      discountRow.style.display = hasStudentDiscount ? "flex" : "none";
+      discountRow.style.display = hasDiscount ? "flex" : "none";
+      if (discountLabelEl) {
+        discountLabelEl.textContent =
+          promoCode === "FEST20" ? "Festival / Event (20%)" : "Student Pass (15%)";
+      }
       discountAmtEl.textContent = "-" + formatRupees(discount);
     }
     totalEl.textContent = formatRupees(finalTotal);
@@ -467,10 +482,9 @@
       }
     });
 
-    const discountToggle = document.getElementById("student-discount-toggle");
-    if (discountToggle) {
-      discountToggle.addEventListener("change", updateCartUI);
-    }
+    document.querySelectorAll('input[name="promo-preview"]').forEach((radio) => {
+      radio.addEventListener("change", updateCartUI);
+    });
 
     const clearBtn = document.getElementById("clear-cart-btn");
     if (clearBtn) {

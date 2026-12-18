@@ -21,7 +21,7 @@
           <h3>${escapeHtml(item.name)}</h3>
           <p style="font-size:0.9rem;">${escapeHtml(item.description)}</p>
           <div class="card-footer-row">
-            <span class="price-tag">${formatRupees(item.price)} <small style="font-weight:400; font-size:0.74rem; color:var(--text-muted);">sample</small></span>
+            <span class="price-tag">${formatRupees(item.price)}</span>
             <button type="button" class="btn btn-primary btn-sm" data-add-to-cart="${escapeHtml(item.id)}">Add to Order</button>
           </div>
         </div>

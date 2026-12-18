@@ -9,15 +9,15 @@ window.CHAI_CHILL_DATA = {
     name: "Chai & Chill",
     tagline: "Good Chai. Great Ideas. Better Breaks.",
     demoNotice:
-      "Sample Menu & Demo Ordering: Prices, availability, and bookings shown here are illustrative defaults until final café launch.",
+      "Chai & Chill — HSR Layout (Beside Quad School of Technology). Cart ordering & table booking are interactive v1 demos.",
     location: {
-      short: "HSR Layout, Bangalore (Near Quad School of Technology)",
+      short: "HSR Layout, Bangalore (Beside Quad School of Technology)",
       addressLine1: "27th Main Road, Sector 1, HSR Layout",
-      addressLine2: "Near Quad School of Technology, Bengaluru, Karnataka 560102",
+      addressLine2: "Beside Quad School of Technology, Bengaluru, Karnataka 560102",
       hours: "Daily: 8:00 AM – 11:00 PM",
-      phone: "+91 80 4123 7890 (Sample)",
-      email: "hello@chaiandchill.example (Sample)",
-      mapQuery: "HSR+Layout+Sector+1+Bangalore"
+      phone: "+91 80 4123 7890",
+      email: "hello@chaiandchill.in",
+      mapQuery: "HSR+Layout+Sector+1+Quad+School+of+Technology+Bangalore"
     }
   },
 
@@ -144,6 +144,18 @@ window.CHAI_CHILL_DATA = {
         "Flaky golden pastry filled with spiced potato and green peas, served with mint & tamarind chutneys."
     },
     {
+      id: "peri-peri-fries",
+      name: "Peri-Peri Café Fries",
+      category: "Snacks",
+      price: 110,
+      veg: true,
+      bestseller: false,
+      featured: false,
+      image: "images/snacks-food.jpg",
+      description:
+        "Crisp golden potato fries tossed in house peri-peri spice dust with garlic herb dip."
+    },
+    {
       id: "bombay-masala-toastie",
       name: "HSR Bombay Grilled Sandwich",
       category: "Sandwiches & Meals",
@@ -195,10 +207,10 @@ window.CHAI_CHILL_DATA = {
 
   facilities: [
     {
-      title: "High-Speed Dual-Band Wi-Fi",
-      badge: "Confirmed Facility (Sample Spec)",
+      title: "Dedicated Wi-Fi Study Area",
+      badge: "Free High-Speed Wi-Fi",
       description:
-        "Dedicated fiber Wi-Fi with separate guest bandwidth so video calls, git pushes, and study research stay smooth."
+        "Separate high-speed dual-band Wi-Fi study area beside Quad School of Technology so lectures, coding, and video calls run smoothly."
     },
     {
       title: "Power Outlets at Every Seat",
@@ -216,7 +228,7 @@ window.CHAI_CHILL_DATA = {
       title: "Group & Project Tables",
       badge: "2–6 People",
       description:
-        "Spacious oak tables near Quad School of Technology for hackathon brainstorming, study groups, and startup catch-ups."
+        "Spacious oak tables beside Quad School of Technology for hackathon brainstorming, study groups, and startup catch-ups."
     }
   ],
 
@@ -224,20 +236,29 @@ window.CHAI_CHILL_DATA = {
     {
       id: "quad-student-15",
       title: "Student Study Pass — 15% Off",
-      badge: "Student ID Required",
-      validity: "Mon–Fri • 9:00 AM – 5:00 PM (Sample Offer)",
+      badge: "Student ID Offer",
+      validity: "Mon–Fri • 9:00 AM – 5:00 PM",
       code: "STUDY15",
       description:
-        "Show a valid college ID (including Quad School of Technology & nearby Bengaluru campuses) for 15% off drinks and snacks."
+        "Show a valid college ID (Quad School of Technology & Bengaluru colleges) for 15% off chai, coffee, and snacks."
+    },
+    {
+      id: "festival-event-special",
+      title: "Festival & Event Special — 20% Off",
+      badge: "Festivals & Events",
+      validity: "During Major Festivals & Café Events",
+      code: "FEST20",
+      description:
+        "Celebrate festivals (Diwali, Sankranti, Christmas/New Year) and café event evenings with 20% off signature drinks and group platters."
     },
     {
       id: "chai-bun-combo",
       title: "Chai + Bun Maska Break Combo",
       badge: "All-Day Value",
-      validity: "Valid Daily • Sample Price ₹89",
+      validity: "Valid Daily • Combo Price ₹89",
       code: "CHAI89",
       description:
-        "Pair any Kulhad Masala Chai or Adrak Chai with a Warm Irani Bun Maska for a quick study break."
+        "Pair any Kulhad Masala Chai or Adrak Chai with a Warm Irani Bun Maska for an easy study break."
     },
     {
       id: "chill-loyalty",
@@ -246,7 +267,7 @@ window.CHAI_CHILL_DATA = {
       validity: "In-Store Stamp Card / Future App",
       code: "SIP8",
       description:
-        "Collect 7 beverage stamps and enjoy your 8th regular chai or filter coffee complimentary. Tracking launches with our live backend."
+        "Collect 7 beverage stamps and enjoy your 8th regular chai or filter coffee complimentary. Live tracking launches with our backend."
     }
   ],
 
@@ -256,27 +277,27 @@ window.CHAI_CHILL_DATA = {
       title: "Unplug & Play: Board Game Evening",
       date: "Every Thursday",
       time: "6:30 PM – 9:30 PM",
-      tag: "Community",
+      tag: "Community • 15% Student Perk",
       description:
-        "Catan, Uno, Chess, and Jenga over bottomless kulhad refills. Solo students and friend groups welcome."
+        "Catan, Uno, Chess, and Jenga over hot kulhad refills. Players get event-night snack combo perks—solo students and groups welcome."
     },
     {
       id: "hsr-open-mic",
       title: "Acoustic & Poetry Open Mic",
-      date: "Saturday, Dec 26 (Sample)",
+      date: "Saturday, Dec 26",
       time: "7:00 PM – 9:00 PM",
-      tag: "Open Mic",
+      tag: "Open Mic • Festival Special",
       description:
-        "Intimate 5-minute slots for indie singers, spoken-word poets, and stand-up beginners from HSR Layout."
+        "Intimate 5-minute slots for indie singers and poets from HSR Layout, paired with our 20% Festival & Event evening discount."
     },
     {
       id: "tech-chai-mixer",
       title: "Campus Builders & Chai Mixer",
-      date: "Sunday, Jan 3 (Sample)",
+      date: "Sunday, Jan 3",
       time: "4:00 PM – 6:30 PM",
-      tag: "Meetup",
+      tag: "Meetup • Quad Campus",
       description:
-        "Casual lightning demos and chai networking for Quad School of Technology students and local HSR engineers."
+        "Casual lightning demos and chai networking for Quad School of Technology students and local HSR engineers with student offers all evening."
     }
   ]
 };

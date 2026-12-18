@@ -2,7 +2,7 @@
 
 Modern, warm, student- and work-friendly café website built with HTML5, CSS3, and Vanilla JavaScript following [`chai_and_chill_project_blueprint.md`](chai_and_chill_project_blueprint.md).
 
-- **Location:** 27th Main Road, Sector 1, HSR Layout (Near Quad School of Technology), Bengaluru
+- **Location:** 27th Main Road, Sector 1, HSR Layout (Beside Quad School of Technology), Bengaluru
 - **Repository:** `https://github.com/Rahul-729/Chai-Chill.git`
 
 ## Folder Structure
